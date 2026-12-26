@@ -6,7 +6,15 @@ Two projects that use random forests to find which variables matter most in soci
 
 ### Environmental and health scoring (`CI_Score/`)
 
-Models census tract scores for California covering environmental hazard, health, social vulnerability and climate vulnerability. Each score gets its own random forest, with variable importance, partial dependence and correlation plots. The tract-level data is in `all_vars_100.csv`.
+Models census tract scores for California covering environmental hazard, health, social vulnerability and climate vulnerability. Each score gets its own random forest, with variable importance, partial dependence and correlation plots. The tract-level data, with 8,057 rows, is in `all_vars_100.csv`.
+
+What the analysis found:
+
+- **Health score:** pesticide exposure mattered most for prediction accuracy. Toxic concentration ranked low on every measure and could be dropped.
+- **Hazard score:** most inputs are strongly correlated, so their importance rankings need care. Population-weighted sensitive land use added the least.
+- **Weighting:** distance-weighted measures predicted the hazard score better than population-weighted ones.
+
+The [slides](CI_Score/Random%20Forests%20in%20R.pptx) explain these results with charts.
 
 ### Foreign direct investment (`FDI_RF/`)
 
@@ -23,6 +31,6 @@ Models two measures of foreign direct investment using country-level political e
 
 Each script lists its packages at the top. Change the `setwd()` line to your local path first. Proximity matrices use a lot of memory on the full tract data, so start with a sample of rows.
 
-The Word and PowerPoint files in `CI_Score/` and the PDF in `FDI_RF/` have more background on the methods.
+For more on the methods, see the PDF in `FDI_RF/` and the Word files in `CI_Score/`. `Random Forest Technical Documentation.docx` describes the foreign direct investment script, although it is stored in `CI_Score/`.
 
 **Stack:** R, randomForest, mice, caret, corrplot
